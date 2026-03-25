@@ -1,0 +1,28 @@
+# Enable URL Rewriting
+RewriteEngine On
+
+# Remove index.html from URLs
+RewriteCond %{THE_REQUEST} /index\.html [NC]
+RewriteRule ^(.*)index\.html$ /$1 [R=301,L,NC]
+
+# Remove .html extension from URLs
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}\.html -f
+RewriteRule ^(.*)$ $1.html [L]
+
+# Redirect www to non-www (optional)
+RewriteCond %{HTTP_HOST} ^www\.jeloga\.ng [NC]
+RewriteRule ^(.*)$ https://jeloga.ng/$1 [L,R=301]
+
+# Force HTTPS (optional but recommended)
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Set default index file
+DirectoryIndex index.html
+
+# Prevent directory browsing
+Options -Indexes
+
+# Custom error pages (optional)
+ErrorDocument 404 /index.html
